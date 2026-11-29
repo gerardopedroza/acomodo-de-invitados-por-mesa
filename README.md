@@ -1,12 +1,11 @@
-# Atelier · Acomodo inteligente
-Primera iteración funcional de laboratorio con datos ficticios. No es un servicio habilitado para datos personales: no hay autenticación, servidor ni persistencia compartida todavía.
-## Ejecutar
-Servir el directorio raíz por HTTP. Node 20+: `node tests/engine.test.mjs`.
-Cloudflare Pages: rama main, archivos estáticos en raíz.
-## Incluye
-- Tres etapas, asignación contextual de grupos, conteo de acompañantes, incompatibilidades de misma mesa, cambios de mobiliario con adaptación, bloqueo, deshacer, almacenamiento local y CSV de prueba.
-- Plano rectangular ficticio de 24×17 m, obstáculos, arrastre, giro libre mediante control y búsqueda de posiciones.
-- Geometría conservadora mediante cajas orientadas para todas las formas; no certifica circulación ni dimensiones reales. Proximidad euclidiana heurística, no rutas transitables. Catálogo ilustrativo.
-## Pendiente antes de datos reales
-Autenticación/OTP por correo y D1, aislamiento servidor, bibliotecas CRUD, planos calibrados y polígonos reales, inventario/fecha, carga Excel, integración RSVP, edición invitados/relaciones, restricciones de distancia, accesibilidad, versiones compartidas, aprobación y reportes finales, pruebas visuales y de carga.
-Reglas permanentes: AGENTS.md.
+# Atelier Eventos
+Proyecto Cloudflare Pages, rama main. 
+
+## Acceso y D1
+- D1 binding de producción: DB; esquema en migrations/0001_auth.sql. No conectar la base de producción a preview.
+- / = acceso/activación, /admin.html = administrador, /workspace.html = acomodo ficticio protegido por sesión. Los datos del acomodo siguen en localStorage separado por usuario; no usar clientes reales.
+- Contraseñas de mínimo 10 caracteres, PBKDF2-SHA256 con sal individual, sesiones HttpOnly/Secure/SameSite Strict, caducidad 8 horas y revocación al desactivar, tokens de activación aleatorios con hash, expiración y uso único. Sin alta pública.
+- El administrador crea wedding planners; los accesos de novios, persistencia de eventos, recuperación de contraseña y edición/eliminación de usuarios aún no están habilitados.
+- Para enviar códigos por correo: configurar RESEND_API_KEY como secreto y OTP_FROM como remitente de dominio verificado en Pages. Sin configuración, el administrador puede generar un código manual, de uso único, con vigencia de 30 minutos. No almacenar ni compartir códigos en GitHub.
+- Las tablas events/event_members son cimientos, no un módulo operativo.
+- Pruebas de motor: node tests/engine.test.mjs. El acceso requiere pruebas de integración con D1 en entorno aislado y validación visual. No declarar producción apta para datos reales hasta completarlas.

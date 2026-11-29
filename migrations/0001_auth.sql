@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE COLLATE NOCASE,name TEXT NOT NULL,company TEXT NOT NULL DEFAULT '',role TEXT NOT NULL CHECK(role IN ('admin','planner','couple')),status TEXT NOT NULL CHECK(status IN ('pending','active','disabled')),password_hash TEXT,salt TEXT,created_at INTEGER NOT NULL,created_by TEXT REFERENCES users(id), CHECK(status!='active' OR (password_hash IS NOT NULL AND salt IS NOT NULL)));
+CREATE TABLE IF NOT EXISTS invitations (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,token_hash TEXT NOT NULL UNIQUE,expires_at INTEGER NOT NULL,used_at INTEGER);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY,window INTEGER NOT NULL,attempts INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),name TEXT NOT NULL,event_date TEXT,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS event_members (event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,PRIMARY KEY(event_id,user_id));
+CREATE TABLE IF NOT EXISTS audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id TEXT REFERENCES users(id),action TEXT NOT NULL,target_id TEXT,created_at INTEGER NOT NULL);
