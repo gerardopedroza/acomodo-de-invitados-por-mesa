@@ -22,3 +22,6 @@ Proyecto Cloudflare Pages, rama main.
 - Importación local XLSX/CSV (primera hoja, sin fórmulas, máximo 5 MB), plantilla Excel, validación de relaciones y duplicados. Solo añade nuevos invitados; aún no sincroniza RSVP automáticamente.
 - Reporte XLSX y plano imprimible/guardar como PDF desde el navegador. No es generación automática de PDF en servidor.
 - Pruebas: node tests/extended.test.mjs. Pendientes: validación autenticada real, planos PDF/CAD, recuperación por correo, conexión directa RSVP y verificación de inventario por fecha.
+
+## Migración 0003
+Fotografías de lugares y tokens de recuperación. Recuperación por correo implementada, inhabilitada hasta configurar RESEND_API_KEY y OTP_FROM. Los códigos vencen en 30 minutos, se invalidan tras uso y el cambio de contraseña revoca las sesiones. No se enviaron correos durante las pruebas.
