@@ -21,7 +21,7 @@ export const F=(()=>{
  function edgeNear(a,b,d){for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)if(edgeDistance(a[i],a[(i+1)%a.length],b[j],b[(j+1)%b.length])<=d+eps)return true;return false;}
  function near(a,b,d=0){if(!boxNear(bounds(a),bounds(b),d+eps))return false;return inside(a[0],b)||inside(b[0],a)||edgeNear(a,b,d);}
  function within(p,b,d=0){return p.every(v=>inside(v,b))&&!edgeNear(p,b,d);}
- function local(m,c,n,i){const body=outline(m),chairs=seats(m,c,n,i),estimated=G.shape(m)==='s'&&!measured(m);const parts=estimated?[rect(m.w+2*(Math.max(c.w,c.d)+.04),m.h+2*(Math.max(c.w,c.d)+.04))]:[body,...chairs.map(q=>q.polygon)];return {body,chairs,parts,estimated,valid:estimated||(!chairs.some(q=>near(q.polygon,body,0))&&!chairs.some((q,i)=>chairs.slice(0,i).some(p=>near(q.polygon,p.polygon,0))))};}
+ function local(m,c,n,i){const body=outline(m),chairs=seats(m,c,n,i),estimated=G.shape(m)==='s'&&!measured(m);const parts=estimated?[rect(m.w+2*(Math.max(c.w,c.d)+.04),m.h+2*(Math.max(c.w,c.d)+.04)),body,...chairs.map(q=>q.polygon)]:[body,...chairs.map(q=>q.polygon)];return {body,chairs,parts,estimated,valid:estimated||(!chairs.some(q=>near(q.polygon,body,0))&&!chairs.some((q,i)=>chairs.slice(0,i).some(p=>near(q.polygon,p.polygon,0))))};}
  function world(local,t){const parts=local.parts.map(p=>transform(p,t.x,t.y,t.angle||0));return {parts,bounds:bounds(parts.flat()),valid:local.valid,estimated:local.estimated};}
  function conflicts(a,b,d){return boxNear(a.bounds,b.bounds,d+eps)&&a.parts.some(p=>b.parts.some(q=>near(p,q,d)));}
  return {rect,transform,measured,outline,seats,local,world,near,within,conflicts,bounds};})();
