@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS private_rooms(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),venue_id TEXT REFERENCES venues(id),venue_name TEXT NOT NULL,name TEXT NOT NULL,geometry_json TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS private_rooms_owner ON private_rooms(owner_id);
+CREATE TABLE IF NOT EXISTS global_furniture(id TEXT PRIMARY KEY CHECK(id='global'),catalog_json TEXT NOT NULL,updated_at INTEGER NOT NULL);

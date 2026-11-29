@@ -23,3 +23,5 @@
 - Alternativas: nombres Montaje simétrico, Máximo aprovechamiento y Mayor amplitud; conservar asignaciones, mobiliario y bloqueos; no guardar hasta confirmación, informar propuestas parciales o coincidentes.
 
 - Cuarta alternativa: Montaje manual. Retirar del plano no equivale a borrar mesa ni asignaciones; respetar mesas bloqueadas y guardar únicamente cambios elegidos.
+
+- Menú lateral por rol; planner solo Evento y Lugar; salones privados por propietario; biblioteca general y mobiliario solo admin; pequeña = capacidad máxima, grande = mínima.

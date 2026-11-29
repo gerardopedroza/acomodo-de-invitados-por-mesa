@@ -55,3 +55,6 @@ En Distribución > Comparar montajes, el generador calcula Montaje simétrico, M
 
 ## Montaje manual
 Cuarta opción en Comparar montajes y acceso directo en Distribución. No necesita el generador automático. Puede conservar las posiciones actuales o retirar del plano todas las mesas desbloqueadas, con asignaciones y modelos intactos. Retirar del plano una mesa individual no la elimina. Reubicar por arrastre o selección y toque; permanecen las validaciones físicas, bloqueos, semáforo y deshacer. No se guardan cambios al conservar el montaje actual.
+
+## Navegación por perfil
+Administrador: Crear evento, Lugar, Usuario, Mobiliario y Evento. Planner: Evento y Lugar. Novios: Evento. Salones privados aislados por cuenta, sin modificar biblioteca general. Catálogo general opcional o específico por lugar, administrado. Silla pequeña >= capacidad silla grande; ambos tamaños necesarios al guardar catálogos nuevos o editados. Los eventos anteriores conservan snapshots. No se inventa mobiliario disponible.
