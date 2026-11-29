@@ -71,8 +71,9 @@ export async function onRequest(ctx){
  if(path==='/api/users/status'&&req.method==='POST'){
    if(typeof b.id!=='string'||!['active','disabled'].includes(b.status))return fail('Acción inválida.');
    const target=await first("SELECT * FROM users WHERE id=? AND role='planner'",b.id);if(!target)return fail('Usuario no encontrado.',404);
-   if(b.status==='active'&&(!target.password_hash||target.status!=='disabled'))return fail('El usuario debe activar su acceso con código.');
-   await db.batch([stmt("UPDATE users SET status=? WHERE id=? AND role='planner'",b.status,target.id),stmt('DELETE FROM sessions WHERE user_id=?',target.id),stmt('UPDATE invitations SET used_at=? WHERE user_id=? AND used_at IS NULL',now,target.id),stmt("INSERT INTO audit_log(actor_id,action,target_id,created_at) VALUES(?,?,?,?)",actor.id,b.status==='active'?'enable_user':'disable_user',target.id,now)]);
+   if(b.status==='active'&&target.status!=='disabled')return fail('El usuario no está desactivado.');
+   const nextStatus=b.status==='active'&&!target.password_hash?'pending':b.status;
+   await db.batch([stmt("UPDATE users SET status=? WHERE id=? AND role='planner'",nextStatus,target.id),stmt('DELETE FROM sessions WHERE user_id=?',target.id),stmt('UPDATE invitations SET used_at=? WHERE user_id=? AND used_at IS NULL',now,target.id),stmt("INSERT INTO audit_log(actor_id,action,target_id,created_at) VALUES(?,?,?,?)",actor.id,b.status==='active'?'enable_user':'disable_user',target.id,now)]);
    return json({ok:true});
  }
  if(path==='/api/users/invite'&&req.method==='POST'){
