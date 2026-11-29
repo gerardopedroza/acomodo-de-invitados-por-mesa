@@ -9,3 +9,9 @@ Proyecto Cloudflare Pages, rama main.
 - Para enviar códigos por correo: configurar RESEND_API_KEY como secreto y OTP_FROM como remitente de dominio verificado en Pages. Sin configuración, el administrador puede generar un código manual, de uso único, con vigencia de 30 minutos. No almacenar ni compartir códigos en GitHub.
 - Las tablas events/event_members son cimientos, no un módulo operativo.
 - Pruebas de motor: node tests/engine.test.mjs. El acceso requiere pruebas de integración con D1 en entorno aislado y validación visual. No declarar producción apta para datos reales hasta completarlas.
+
+## Eventos y biblioteca (migración 0002)
+- /events.html: eventos privados; administrador y wedding planner crean, novios ven solo eventos asignados. /library.html: catálogo universal, edición solo administrador. /workspace.html?id=...: acomodo persistente en D1 con revisión optimista; no se migra automáticamente el antiguo almacenamiento local ficticio.
+- Cada evento conserva la copia de plano y catálogo vigente al crearlo; un cambio de biblioteca no altera eventos existentes. Las geometrías iniciales son rectangulares con obstáculos rectangulares definidos en metros. No se ofrecen todavía importación arquitectónica, fotos, múltiples modelos por geometría, inventario confirmado por proveedor ni sincronización RSVP.
+- Los accesos de novios se crean desde el evento; se admite código manual, o correo cuando se configure. Los novios pueden editar relaciones y acomodo, no nombres ni confirmaciones. Desactivar el organizador bloquea sus eventos para los novios.
+- Aún no se han completado pruebas de sesión real, concurrencia de extremo a extremo, ni de seguridad en producción. No usar datos reales antes de aprobarlas.

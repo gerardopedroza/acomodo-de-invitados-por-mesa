@@ -12,7 +12,7 @@ export function createEngine(config={}){
  const conflict=(s,ids)=>members(s,ids).some(g=>(g.avoid||[]).some(i=>ids.includes(i)));
  const apart=(s,a,b)=>members(s,a.ids).some(g=>(g.avoidNear||[]).some(i=>b.ids.includes(i)))||members(s,b.ids).some(g=>(g.avoidNear||[]).some(i=>a.ids.includes(i)));
  const related=(s,a,b)=>members(s,a.ids).some(g=>members(s,b.ids).some(h=>Boolean(g.group&&g.group===h.group)||g.ref===h.id||h.ref===g.id||(g.ref&&g.ref===h.ref)));
- const opts=(n,t,forceChair=false,forceType=false)=>tables.flatMap(m=>chairs.map((c,i)=>({type:m.id,chair:i,n:m.c[i],score:(m.id===t.type?0:20)+(i===t.chair?0:30)+(m.c[i]-n)}))).filter(v=>v.n>=n&&(!forceChair||v.chair===t.chair)&&(!forceType||v.type===t.type)).sort((a,b)=>a.score-b.score);
+ const opts=(n,t,forceChair=false,forceType=false)=>tables.flatMap(m=>chairs.map((c,i)=>({type:m.id,chair:i,n:m.c[i],score:(m.id===t.type?0:20)+(i===t.chair?0:30)+(m.c[i]-n)}))).filter(v=>v.n>0&&v.n>=n&&(!forceChair||v.chair===t.chair)&&(!forceType||v.type===t.type)).sort((a,b)=>a.score-b.score);
  const eps=1e-8, rad=a=>a*Math.PI/180;
  function transform(p,x,y,a){const c=Math.cos(rad(a)),s=Math.sin(rad(a));return p.map(([u,v])=>[x+u*c-v*s,y+u*s+v*c]);}
  const rect=(w,h)=>[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
