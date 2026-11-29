@@ -52,3 +52,6 @@ PDF (PDF.js empaquetado localmente), JPG, PNG y WebP hasta 20 MB. Los planos pro
 
 ## Montajes alternativos
 En Distribución > Comparar montajes, el generador calcula Montaje simétrico, Máximo aprovechamiento y Mayor amplitud en un worker local con búsqueda heurística acotada; se comparan mesas/personas ubicadas, separación mínima entre pares cercanos, avisos de circulación y auditoría. Conserva exactamente asignaciones, tipos, sillas y mesas bloqueadas. No modifica el evento hasta aplicar; una propuesta parcial requiere confirmación. Puede producir menos de tres configuraciones distintas y no garantiza óptimo global. Al aplicar se usa el guardado y deshacer existentes. Las alternativas no se almacenan por separado, solo la elegida. Límite de 45 segundos en interfaz.
+
+## Montaje manual
+Cuarta opción en Comparar montajes y acceso directo en Distribución. No necesita el generador automático. Puede conservar las posiciones actuales o retirar del plano todas las mesas desbloqueadas, con asignaciones y modelos intactos. Retirar del plano una mesa individual no la elimina. Reubicar por arrastre o selección y toque; permanecen las validaciones físicas, bloqueos, semáforo y deshacer. No se guardan cambios al conservar el montaje actual.

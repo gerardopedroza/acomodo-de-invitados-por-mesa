@@ -21,3 +21,5 @@
 - Importación de croquis: verificar cierre, longitudes y ángulos; nunca inventar medidas ni aceptar detecciones sin revisión.
 
 - Alternativas: nombres Montaje simétrico, Máximo aprovechamiento y Mayor amplitud; conservar asignaciones, mobiliario y bloqueos; no guardar hasta confirmación, informar propuestas parciales o coincidentes.
+
+- Cuarta alternativa: Montaje manual. Retirar del plano no equivale a borrar mesa ni asignaciones; respetar mesas bloqueadas y guardar únicamente cambios elegidos.
