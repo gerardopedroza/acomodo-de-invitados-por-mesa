@@ -1,0 +1,18 @@
+import {A} from '../src/architecture.mjs';
+import {D} from '../src/domain.mjs';
+const check=(n,v)=>{if(!v)throw Error(n);console.log('OK '+n);};
+const o=A.create('dj',20,15,[10,6]);
+check('crea DJ con dimensiones',o.w===3&&o.h===1.2&&o.x===8.5);
+const m=A.transform(o,{kind:'move',dx:2,dy:1},20,15);check('arrastre preciso',m.x===10.5&&m.y===6.4&&o.x===8.5);
+check('movimiento fuera de límites rechazado',!A.transform(o,{kind:'move',dx:50,dy:0},20,15));
+const t=A.transform(o,{kind:'rotate',delta:315},20,15);check('giro 360',t.angle===315);
+check('rotación conserva centro',A.center(t).join()===A.center(o).join());
+const z=A.transform(o,{kind:'resize',w:4,h:2},20,15);check('redimensiona manteniendo centro',z.w===4&&z.h===2&&A.center(z).join()===A.center(o).join());
+check('bloquea edición',!A.transform({...o,locked:true},{kind:'move',dx:1,dy:0},20,15));
+check('duplicado no modifica original',A.duplicate({...o,locked:true},20,15).locked===false);
+const p={name:'Zona',points:[[2,2],[5,2],[5,4],[2,4]]};check('arrastra polígono',A.transform(p,{kind:'move',dx:1,dy:2},20,15).points[0].join()==='3,4');
+check('edita vértice',A.transform(p,{kind:'vertex',index:0,x:1,y:2},20,15).points[0][0]===1);
+check('polígono inválido rechazado',!A.transform(p,{kind:'vertex',index:0,x:6,y:3},20,15));
+const a=A.create('access',20,15);check('dirección independiente',A.transform(a,{kind:'direction',angle:270},20,15).angle===0&&A.transform(a,{kind:'direction',angle:270},20,15).direction===270);
+const hist=A.history({obstacles:[o]});hist.commit({obstacles:[m]});check('deshacer',hist.undo().obstacles[0].x===o.x);check('rehacer',hist.redo().obstacles[0].x===m.x);hist.undo();hist.commit({obstacles:[z]});check('nueva edición limpia rehacer',!hist.canRedo());check('snapshot aislado',hist.get().obstacles[0]!==z);
+const r={w:20,h:15,maxGuests:100,clearance:.45,scaleValidated:true,obstacles:[{...o,locked:true}]};check('servidor admite bloqueo',D.room(r));check('servidor rechaza tipo de bloqueo inválido',!D.room({...r,obstacles:[{...o,locked:'yes'}]}));

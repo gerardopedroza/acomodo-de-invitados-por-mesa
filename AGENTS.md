@@ -15,3 +15,5 @@
 - Referencia visual del plano: vista superior de montaje elegante, madera cálida, sillas con volumen, centros florales, etiquetas bajo mesas, pista parquet, DJ con haces dorados sutiles y jardineras. Mantener geometría y seguridad independientes de la decoración; no inventar elementos físicos.
 
 - Circulación entre mesas es orientativa: verde/amarillo/rojo, nunca bloquea posiciones por proximidad sin contacto físico. Conservar restricciones físicas, zonas reservadas, bloqueos y reglas de convivencia. No presentar un paso rojo como seguro.
+
+- Editor de salones: manipulación visual en metros, controles compactos, bloqueo de elementos fijos y guardado explícito; no cambiar eventos existentes al editar biblioteca.
