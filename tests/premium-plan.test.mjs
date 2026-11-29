@@ -21,4 +21,5 @@ check('tipo explícito prevalece',P.kind({name:'DJ',kind:'generic'})==='generic'
 check('nombre seguro',!P.room({...room,obstacles:[{name:'<script>alert(1)</script>',x:1,y:1,w:2,h:2}]},25,'safe').includes('<script>'));
 check('tipos válidos en catálogo',D.room({...room,obstacles:[{...room.obstacles[0],kind:'dance'}]})&&!D.room({...room,obstacles:[{...room.obstacles[0],kind:'unknown'}]}));
 check('identificadores independientes',P.defs('testA').includes('id="testA-wood"')&&!P.defs('testB').includes('id="testA-wood"'));
+check('etiqueta compacta sin repetir capacidad',P.label(t,E,state,25).includes('1 persona</text>')&&!P.label(t,E,state,25).includes('20 plazas'));
 for(const n of cases)console.log('OK '+n);
