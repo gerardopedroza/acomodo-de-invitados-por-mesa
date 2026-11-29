@@ -15,6 +15,9 @@ export async function onRequest(ctx){
  const derive=async(p,s)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(s.match(/../g).map(v=>parseInt(v,16))),iterations:100000},k,256));};
  const stmt=(sql,...args)=>db.prepare(sql).bind(...args),first=(sql,...args)=>stmt(sql,...args).first(),run=(sql,...args)=>stmt(sql,...args).run();
  const cleanEmail=e=>typeof e==='string'?e.trim().toLowerCase():'';
+ const loginKey=e=>cleanEmail(e)==='administracionhda'?'administracionhda':cleanEmail(e);
+ const loginOK=e=>e==='administracionhda'||emailOK(e);
+ const loginUser=async e=>e==='administracionhda'?first("SELECT * FROM users WHERE id='admin-initial' AND role='admin'"):first('SELECT * FROM users WHERE email=?',e);
  const emailOK=e=>e.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
  const passwordOK=p=>typeof p==='string'&&p.length>=10&&p.length<=128;
  const sessionCookie=t=>`__Host-atelier=${t}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`;
@@ -39,18 +42,19 @@ export async function onRequest(ctx){
  let b={};if(req.method==='POST'){const raw=await req.text();if(raw.length>(path==='/api/event/save'||path==='/api/library'?800000:64000))return fail('Solicitud demasiado grande.',413);try{b=JSON.parse(raw);if(!b||typeof b!=='object'||Array.isArray(b))throw Error();}catch{return fail('Solicitud inválida.');}}
  if(path==='/api/health'&&req.method==='GET'){await first('SELECT 1 AS ok');return json({ok:true,database:'connected',emailConfigured:mailReady()});}
  if(path==='/api/login'&&req.method==='POST'){
-   const e=cleanEmail(b.email);if(!emailOK(e)||!passwordOK(b.password))return fail('Credenciales inválidas.',401);
-   if(await throttle(e,'login'))return fail('Demasiados intentos. Intenta más tarde.',429);
-   const u=await first('SELECT * FROM users WHERE email=?',e);
+   const e=loginKey(b.email);if(!loginOK(e)||!passwordOK(b.password))return fail('Credenciales inválidas.',401);
+   const u=await loginUser(e);
+   if(await throttle(u?.email||e,'login'))return fail('Demasiados intentos. Intenta más tarde.',429);
    const calculated=await derive(b.password,u?.salt||'00000000000000000000000000000000');
    if(!u||u.status!=='active'||!equal(calculated,u.password_hash))return fail('Credenciales inválidas.',401);
    return startSession(u);
  }
  if(path==='/api/activate'&&req.method==='POST'){
-   const e=cleanEmail(b.email),t=typeof b.code==='string'?b.code.trim():'';
-   if(!emailOK(e)||!passwordOK(b.password)||t.length<32||t.length>128)return fail('Correo, código o contraseña inválidos. Mínimo 10 caracteres.');
-   if(await throttle(e,'activate'))return fail('Demasiados intentos. Intenta más tarde.',429);
-   const h=await hash(t),u=await first("SELECT u.* FROM users u JOIN invitations i ON i.user_id=u.id WHERE u.email=? AND u.status='pending' AND i.token_hash=? AND i.used_at IS NULL AND i.expires_at>?",e,h,now);
+   const e=loginKey(b.email),t=typeof b.code==='string'?b.code.trim():'';
+   if(!loginOK(e)||!passwordOK(b.password)||t.length<32||t.length>128)return fail('Correo, código o contraseña inválidos. Mínimo 10 caracteres.');
+   const candidate=await loginUser(e);
+   if(await throttle(candidate?.email||e,'activate'))return fail('Demasiados intentos. Intenta más tarde.',429);
+   const h=await hash(t),u=candidate?await first("SELECT u.* FROM users u JOIN invitations i ON i.user_id=u.id WHERE u.id=? AND u.status='pending' AND i.token_hash=? AND i.used_at IS NULL AND i.expires_at>?",candidate.id,h,now):null;
    if(!u)return fail('Código inválido, vencido o utilizado.',401);
    const salt=hex(bytes(16)),p=await derive(b.password,salt);
    const result=await db.batch([stmt("UPDATE users SET password_hash=?,salt=?,status='active' WHERE id=? AND status='pending' AND EXISTS(SELECT 1 FROM invitations WHERE user_id=? AND token_hash=? AND used_at IS NULL AND expires_at>?)",p,salt,u.id,u.id,h,now),stmt("UPDATE invitations SET used_at=? WHERE user_id=? AND token_hash=? AND used_at IS NULL AND EXISTS(SELECT 1 FROM users WHERE id=? AND status='active')",now,u.id,h,u.id)]);
