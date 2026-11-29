@@ -29,3 +29,7 @@ Fotografías de lugares y tokens de recuperación. Recuperación por correo impl
 ## Acomodo inteligente
 - Relaciones normalizadas y vínculos directos transitivos; cuando hay referencia personal se prioriza esa red en lugar de un grupo genérico. Reglas de compartir mesa obligatorias, preferencias de cercanía y restricciones de separación. El servidor valida las reglas y conserva las relaciones.
 - Acomodo de pendientes conserva asignaciones, mobiliario existente y bloqueos; el usuario elige mantener grupos completos o permitir dividirlos (las unidades obligatorias y acompañantes nunca se separan). Es una heurística, no prueba de optimalidad. La proximidad física se valida posteriormente en el plano. No se conectan otros sistemas.
+
+## Adaptación de mobiliario
+- Las propuestas automáticas respetan stock de catálogo conocido sin incrementar faltantes existentes; el inventario explícito sigue siendo un límite duro. Stock desconocido no equivale a reserva ni disponibilidad por fecha. Imperial consume dos unidades del modelo rectangular de referencia; sillas se cuentan por ocupación real.
+- El botón Optimizar en etapa 2 muestra una propuesta de reducción de lugares vacíos, conserva asignaciones, posiciones y bloqueos, y permite elegir silla preferida. El cambio se aplica solo al confirmar la propuesta. Las mesas nuevas de grupos divididos se compactan sin modificar mesas previas. La búsqueda es heurística; no garantiza un óptimo global. La cabida preliminar no reemplaza validación en plano. Precios no registrados no se comparan ni se contratan servicios.
