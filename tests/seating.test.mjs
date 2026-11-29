@@ -25,4 +25,9 @@ const cap=state([guest(1,'A',{plus:9}),guest(2,'B')],[table(1,[2])]);check('titu
 const declined=state([guest(1,'A',{avoid:[2]}),guest(2,'A',{status:'no'})],[table(1,[2])]);check('cancelado no ocupa ni bloquea mesa',E.assign(declined,1,1,'one').state?.tables[0].ids.includes(1));
 const over=state([guest(1,'A',{plus:3})]);over.room.maxGuests=3;check('capacidad recinto',!!E.seatPending(over).error);
 const noFit=createEngine({tables:[{id:'round',w:1.8,h:1.8,c:[4],units:1}],chairs:[{w:.45,d:.5}]});const unfit=noFit.seatPending(state([guest(1,'A',{plus:5})]),{split:true});check('acompañantes no divididos',unfit.assigned===0&&unfit.remainingPeople===6);
+const movable=state([guest(1,'A',{mustWith:[2]}),guest(2,'B')],[table(1,[1,2]),table(2)]);
+const moved=E.assign(movable,2,1,'one');check('mueve grupo obligatorio completo desde mesa libre',moved.state?.tables[0].ids.length===0&&moved.state.tables[1].ids.length===2);
+movable.tables[0].lock=true;check('no mueve grupo desde mesa bloqueada',!!E.assign(movable,2,1,'one').error);
+const chain=state([guest(1,'A',{mustWith:[2],avoid:[3]}),guest(2,'B',{mustWith:[3]}),guest(3,'C')]);check('contradicción transitiva',E.socialIssues(chain).length>0);
+const large=state(Array.from({length:350},(_,i)=>guest(i+1,'Grupo '+Math.floor(i/7))));const result=E.seatPending(large,{split:true});check('350 titulares sin duplicados ni exceder capacidad',result.assigned===350&&result.remaining===0&&new Set(result.state.tables.flatMap(t=>t.ids)).size===350&&result.state.tables.every(t=>E.occ(result.state,t)<=E.cap(t)));
 for(const n of cases)console.log('OK '+n);
