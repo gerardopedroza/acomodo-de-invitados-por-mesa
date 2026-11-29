@@ -18,4 +18,7 @@ const narrow={...room,w:3,h:3,obstacles:[]};check('cabida preliminar mínima',!!
 base=s([g(1,9)],[t(1,[1])]);result=engine.furniture(base,1,'round',1);check('cambio de silla conserva todos',result.state?.tables[0].chair===1&&engine.occ(result.state,result.state.tables[0])===10&&result.substituted);
 const oldShort=s([g(1),g(2)],[t(1,[1]),t(2,[2])]);check('faltante heredado visible',engine.stockSummary(oldShort).some(x=>x.key==='round'&&x.shortage===1));
 const big=s(Array.from({length:35},(_,i)=>g(i+1)),[]);result=engine.seatPending(big,{split:true});check('grupos divididos usan mesas grandes',result.assigned===35&&result.state.tables.length===2&&result.state.tables.every(x=>engine.occ(result.state,x)<=engine.cap(x)));check('acompañantes no se duplican',new Set(result.state.tables.flatMap(x=>x.ids)).size===35);
+const added=engine.addTable(s([],[t(1)]));check('crear mesa respeta stock conocido',added.state?.tables[1].type!=='round');
+const unavailable=createEngine({tables:[{...models[0],stock:0}],chairs});check('no crea mesa sin stock',!!unavailable.addTable(s([],[])).error);
+const allow=engine.optimizeFurniture(s([g(1,7)],[t(1,[1])]),{allowChairChange:true});check('cambio voluntario de silla reduce vacíos',allow.state.tables[0].chair===1&&allow.emptyAfter===0);
 for(const n of cases)console.log('OK '+n);
