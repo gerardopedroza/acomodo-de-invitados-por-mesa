@@ -9,5 +9,6 @@ export const G=(()=>{
  const bounds=p=>({x:Math.min(...p.map(a=>a[0])),y:Math.min(...p.map(a=>a[1])),w:Math.max(...p.map(a=>a[0]))-Math.min(...p.map(a=>a[0])),h:Math.max(...p.map(a=>a[1]))-Math.min(...p.map(a=>a[1]))});
  const shape=m=>m.shape||m.id;
  const photo=x=>x==null||x===''||typeof x==='string'&&x.length<=35000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(x);
- return {area,polygon,rectangle,obstacle,bounds,shape,photo};
+ const reference=x=>x==null||x===''||typeof x==='string'&&x.length<=180000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(x);
+ return {area,polygon,rectangle,obstacle,bounds,shape,photo,reference};
 })();

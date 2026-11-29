@@ -1,0 +1,16 @@
+import {I} from '../src/plan-import.mjs';
+import {G} from '../src/geometry.mjs';
+const check=(n,v)=>{if(!v)throw Error(n);console.log('OK '+n);};
+const p=[[0,0],[100,0],[100,40],[60,40],[60,80],[0,80]];
+const a=I.walls(p).map((e,i)=>({...e,length:[21,7.5,8,6.5,13,14][i]}));
+const q=I.reconstruct(a);check('croquis L cierra',!q.error&&q.w===21&&q.h===14&&q.perimeter.length===6);
+check('longitudes exactas',q.measured.every((d,i)=>Math.abs(d-a[i].length)<.001));check('rechaza cierre inconsistente',!!I.reconstruct(a.map((e,i)=>i===0?{...e,length:20}:e)).error);
+check('rechaza longitud faltante',!!I.reconstruct(a.map((e,i)=>i===0?{...e,length:null}:e)).error);
+const tri=I.reconstruct([{length:6,angle:0},{length:8,angle:90},{length:10,angle:233.130102354}]);check('pared diagonal',!tri.error&&tri.w===6&&tri.h===8);
+check('recorte',I.crop([5,10],[95,80],100,100).w===90);
+check('escala proporcional',I.scale([0,0],[50,0],5,{w:200,h:100}).w===20);
+check('escala inválida',!I.scale([0,0],[1,0],5,{w:200,h:100}));
+const data=new Uint8ClampedArray(100*100*4).fill(255);for(let y=20;y<32;y++)for(let x=10;x<22;x++){const i=(y*100+x)*4;data[i]=data[i+1]=data[i+2]=0;}const b=I.scan(data,100,100);check('detecta componente',b.length===1&&b[0].w===12);
+const c=I.candidates(b,[{x:15,y:25,text:'Columna'}],{x:0,y:0},{factor:.1,w:10,h:10});check('clasifica texto sin aprobar',c[0].kind==='column'&&!c[0].checked);check('no incorpora sin revisión',I.geometry(c,{w:10,h:10}).obstacles.length===0);
+c[0].checked=true;check('incorpora propuesta aprobada',I.geometry(c,{w:10,h:10}).obstacles[0].kind==='column');
+check('referencia separada de foto',G.reference('data:image/jpeg;base64,'+'A'.repeat(40000))&&!G.photo('data:image/jpeg;base64,'+'A'.repeat(40000)));

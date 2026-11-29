@@ -17,3 +17,5 @@
 - Circulación entre mesas es orientativa: verde/amarillo/rojo, nunca bloquea posiciones por proximidad sin contacto físico. Conservar restricciones físicas, zonas reservadas, bloqueos y reglas de convivencia. No presentar un paso rojo como seguro.
 
 - Editor de salones: manipulación visual en metros, controles compactos, bloqueo de elementos fijos y guardado explícito; no cambiar eventos existentes al editar biblioteca.
+
+- Importación de croquis: verificar cierre, longitudes y ángulos; nunca inventar medidas ni aceptar detecciones sin revisión.
