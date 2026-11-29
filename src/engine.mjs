@@ -1,7 +1,7 @@
-export const E = (function(){
+export function createEngine(config={}){
  const copy=x=>JSON.parse(JSON.stringify(x));
- const tables=[{id:'round',name:'Redonda',w:1.8,h:1.8,c:[10,8,6],units:1},{id:'rect',name:'Rectangular',w:2.8,h:1.1,c:[12,10,8],units:1},{id:'imperial',name:'Imperial',w:5.6,h:1.1,c:[20,18,14],units:2},{id:'s',name:'Curva en S',w:4.8,h:2.1,c:[18,16,12],units:3}];
- const chairs=[{name:'Tiffany',d:.5,w:.45},{name:'Crossback',d:.6,w:.55},{name:'Sillón',d:.75,w:.65}];
+ const tables=config.tables||[{id:'round',name:'Redonda',w:1.8,h:1.8,c:[10,8,6],units:1},{id:'rect',name:'Rectangular',w:2.8,h:1.1,c:[12,10,8],units:1},{id:'imperial',name:'Imperial',w:5.6,h:1.1,c:[20,18,14],units:2},{id:'s',name:'Curva en S',w:4.8,h:2.1,c:[18,16,12],units:3}];
+ const chairs=config.chairs||[{name:'Tiffany',d:.5,w:.45},{name:'Crossback',d:.6,w:.55},{name:'Sillón',d:.75,w:.65}];
  const room={w:24,h:17,scaleValidated:true,maxGuests:150,obstacles:[{x:4,y:4,w:1,h:1,name:'Columna'},{x:19,y:4,w:1,h:1,name:'Columna'},{x:2,y:12,w:3,h:2,name:'Jardinera'},{x:19,y:12,w:3,h:2,name:'Escalera'},{x:10,y:0,w:4,h:2,name:'Acceso libre'},{x:9,y:6,w:6,h:5,name:'Pista'}]};
  const count=g=>g.status==='no'||g.status==='cancelled'?0:1+(g.status==='yes'&&Number.isSafeInteger(g.plus)&&g.plus>=0?g.plus:0);
  const model=t=>tables.find(m=>m.id===t.type),cap=t=>model(t)?.c[t.chair]??0;
@@ -24,7 +24,7 @@ export const E = (function(){
  function intersects(a,b,c,d){const p=cross(a,b,c),q=cross(a,b,d),r=cross(c,d,a),s=cross(c,d,b);return ((p>eps&&q< -eps||p< -eps&&q>eps)&&(r>eps&&s< -eps||r< -eps&&s>eps))||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b);}
  function edges(a,b){return a.some((p,i)=>b.some((q,j)=>intersects(p,a[(i+1)%a.length],q,b[(j+1)%b.length])));}
  function overlap(a,b){const bounds=p=>[Math.min(...p.map(x=>x[0])),Math.max(...p.map(x=>x[0])),Math.min(...p.map(x=>x[1])),Math.max(...p.map(x=>x[1]))];const x=bounds(a),y=bounds(b);if(x[1]<y[0]-eps||y[1]<x[0]-eps||x[3]<y[2]-eps||y[3]<x[2]-eps)return false;return inside(a[0],b)||inside(b[0],a)||edges(a,b);}
- function footprint(t,r=room){const m=model(t),c=chairs[t.chair];if(!m||!c)return [];const pad=c.d+(r.clearance??.45);return transform(t.type==='round'?circle(m.w/2+pad):rect(m.w+2*pad,m.h+2*pad),t.x,t.y,t.angle||0);}
+ function footprint(t,r=room){const m=model(t),c=chairs[t.chair];if(!m||!c)return [];const pad=Math.max(c.d,c.w||0)+(r.clearance??.45);return transform(t.type==='round'?circle(m.w/2+pad):rect(m.w+2*pad,m.h+2*pad),t.x,t.y,t.angle||0);}
  function boundary(r){return r.perimeter||[[0,0],[r.w,0],[r.w,r.h],[0,r.h]];}
  const polygon=p=>Array.isArray(p)&&p.length>=3&&p.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite));
  function obstacle(o){return o.points||corners(o.x+o.w/2,o.y+o.h/2,o.w+2*(o.margin||0),o.h+2*(o.margin||0),o.angle||0);}
@@ -43,4 +43,5 @@ export const E = (function(){
  function auto(original){const s=copy(original),fixed=s.tables.filter(t=>t.lock&&placed(t)),pending=[];if(!roomOK(s.room)||fixed.some(t=>!valid(t,fixed,s.room,s))||s.tables.some(t=>t.lock&&!placed(t)))return {state:s,pending:s.tables.map(t=>t.id),error:'Plano o mesas bloqueadas inválidas; no se modificó el montaje.'};let best=null;const movable=s.tables.filter(t=>!t.lock);for(const order of [ [...movable].sort((a,b)=>model(b).w*model(b).h-model(a).w*model(a).h||occ(s,b)-occ(s,a)),[...movable].sort((a,b)=>occ(s,b)-occ(s,a)),movable]){const fitted=[...fixed],miss=[];for(const t of order){const near=fitted.find(q=>related(s,q,t));const candidate=spot({...t,x:null,y:null},fitted,s.room,near,s);if(candidate)fitted.push(candidate);else miss.push(t.id);}if(!best||miss.length<best.miss.length)best={fitted,miss};if(!miss.length)break;}for(const t of s.tables)if(!t.lock){const q=best.fitted.find(q=>q.id===t.id);if(q)Object.assign(t,q);else{t.x=null;t.y=null;pending.push(t.id);}}return {state:s,pending};}
  function inventory(s){const result={};for(const t of s.tables){const key=t.type==='imperial'?'rect':t.type;result[key]=(result[key]||0)+model(t).units;const k='chair:'+t.chair;result[k]=(result[k]||0)+occ(s,t);}return result;}
  return {copy,tables,chairs,room,count,model,cap,occ,group,conflict,valid,spot,assign,furniture,auto,move,audit,inventory,footprint,roomOK};
-})();
+}
+export const E=createEngine();
