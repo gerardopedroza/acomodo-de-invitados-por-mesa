@@ -25,3 +25,5 @@
 - Cuarta alternativa: Montaje manual. Retirar del plano no equivale a borrar mesa ni asignaciones; respetar mesas bloqueadas y guardar únicamente cambios elegidos.
 
 - Menú lateral por rol; planner solo Evento y Lugar; salones privados por propietario; biblioteca general y mobiliario solo admin; pequeña = capacidad máxima, grande = mínima.
+
+- Menú admin en este orden: Evento, Lugar, Usuario, Mobiliario. Crear evento es una acción dentro de Evento, no una entrada de navegación.
