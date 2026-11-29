@@ -19,3 +19,5 @@
 - Editor de salones: manipulación visual en metros, controles compactos, bloqueo de elementos fijos y guardado explícito; no cambiar eventos existentes al editar biblioteca.
 
 - Importación de croquis: verificar cierre, longitudes y ángulos; nunca inventar medidas ni aceptar detecciones sin revisión.
+
+- Alternativas: nombres Montaje simétrico, Máximo aprovechamiento y Mayor amplitud; conservar asignaciones, mobiliario y bloqueos; no guardar hasta confirmación, informar propuestas parciales o coincidentes.
