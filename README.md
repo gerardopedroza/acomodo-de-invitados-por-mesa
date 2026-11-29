@@ -15,3 +15,10 @@ Proyecto Cloudflare Pages, rama main.
 - Cada evento conserva la copia de plano y catálogo vigente al crearlo; un cambio de biblioteca no altera eventos existentes. Las geometrías iniciales son rectangulares con obstáculos rectangulares definidos en metros. No se ofrecen todavía importación arquitectónica, fotos, múltiples modelos por geometría, inventario confirmado por proveedor ni sincronización RSVP.
 - Los accesos de novios se crean desde el evento; se admite código manual, o correo cuando se configure. Los novios pueden editar relaciones y acomodo, no nombres ni confirmaciones. Desactivar el organizador bloquea sus eventos para los novios.
 - Aún no se han completado pruebas de sesión real, concurrencia de extremo a extremo, ni de seguridad en producción. No usar datos reales antes de aprobarlas.
+
+## Editor ampliado e importación
+- Perímetros y obstáculos poligonales, referencias raster JPG/PNG/WebP (no PDF/CAD), rotación de obstáculos rectangulares. Validación de escala manual. No sustituye revisión de seguridad.
+- Múltiples modelos de mesa por forma, fotos comprimidas, asociación de proveedor y stock de catálogo por modelo. Stock no confirma reserva.
+- Importación local XLSX/CSV (primera hoja, sin fórmulas, máximo 5 MB), plantilla Excel, validación de relaciones y duplicados. Solo añade nuevos invitados; aún no sincroniza RSVP automáticamente.
+- Reporte XLSX y plano imprimible/guardar como PDF desde el navegador. No es generación automática de PDF en servidor.
+- Pruebas: node tests/extended.test.mjs. Pendientes: validación autenticada real, planos PDF/CAD, recuperación por correo, conexión directa RSVP y verificación de inventario por fecha.
