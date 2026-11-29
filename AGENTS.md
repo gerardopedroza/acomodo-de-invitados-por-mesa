@@ -1,0 +1,11 @@
+# Reglas permanentes del proyecto
+- Entrega exclusivamente en main. No force-push. Verificar SHA, pruebas y despliegue Pages del mismo commit.
+- Diseño premium, verde profundo, marfil, dorado discreto; interfaz visual, simple, sin scroll global salvo excepciones justificadas; no deteriorar diseños aprobados.
+- Tres etapas: invitados y relaciones obligatorias antes de RSVP; mesas/sillas con adaptación automática; plano físico a escala y rotación libre 360°.
+- Roles reales en servidor: administrador general gestiona biblioteca universal y usuarios; profesionales ven todos los lugares activos y solo sus eventos; novios solo su evento y acomodo. OTP de un uso por correo, contraseña segura, revocación de sesiones.
+- Biblioteca administrada de recintos/salones/proveedores/mesas/sillas, capacidades por combinación, obstáculos fijos, pasillos y accesos. Imperial = dos rectangulares longitudinales. S modular configurable.
+- Acompañantes son plazas reales; no duplicar, separar grupos solo con consentimiento, preservar bloqueos, privacidad, versiones e integridad.
+- Drag/drop contextual: todos juntos, cercanos, manual, solo titular y acompañantes. Resolver adaptaciones, no solo alertar; cambios de costo o grupos ajenos requieren decisión.
+- Motor determinista de geometría y restricciones; no declarar montaje viable si falta escala, capacidad, seguridad o datos. Inventario de catálogo no equivale a reserva.
+- Nunca publicar secretos, PII o datos de clientes en este repositorio público.
+- No marcar módulo terminado sin pruebas y validación visual/producción. No contratar mobiliario automáticamente.
