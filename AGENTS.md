@@ -9,3 +9,5 @@
 - Motor determinista de geometría y restricciones; no declarar montaje viable si falta escala, capacidad, seguridad o datos. Inventario de catálogo no equivale a reserva.
 - Nunca publicar secretos, PII o datos de clientes en este repositorio público.
 - No marcar módulo terminado sin pruebas y validación visual/producción. No contratar mobiliario automáticamente.
+
+- Alcance exclusivo: este proyecto es independiente; no modificar repositorios, despliegues, bases de datos ni servicios de otros desarrollos. Importación de invitados exclusivamente independiente salvo autorización expresa posterior.

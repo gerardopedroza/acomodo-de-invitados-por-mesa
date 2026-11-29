@@ -25,3 +25,7 @@ Proyecto Cloudflare Pages, rama main.
 
 ## Migración 0003
 Fotografías de lugares y tokens de recuperación. Recuperación por correo implementada, inhabilitada hasta configurar RESEND_API_KEY y OTP_FROM. Los códigos vencen en 30 minutos, se invalidan tras uso y el cambio de contraseña revoca las sesiones. No se enviaron correos durante las pruebas.
+
+## Acomodo inteligente
+- Relaciones normalizadas y vínculos directos transitivos; cuando hay referencia personal se prioriza esa red en lugar de un grupo genérico. Reglas de compartir mesa obligatorias, preferencias de cercanía y restricciones de separación. El servidor valida las reglas y conserva las relaciones.
+- Acomodo de pendientes conserva asignaciones, mobiliario existente y bloqueos; el usuario elige mantener grupos completos o permitir dividirlos (las unidades obligatorias y acompañantes nunca se separan). Es una heurística, no prueba de optimalidad. La proximidad física se valida posteriormente en el plano. No se conectan otros sistemas.
