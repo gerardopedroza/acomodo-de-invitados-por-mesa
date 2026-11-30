@@ -29,3 +29,5 @@
 - Menú admin en este orden: Evento, Lugar, Usuario, Mobiliario. Crear evento es una acción dentro de Evento, no una entrada de navegación.
 
 - Usuario: administrar planners/novios, no modificar cuenta admin ni cambiar roles; revocar acceso al desactivar, no eliminar eventos ni salones por cascada. Borrado de cuenta solo sin dependencias y confirmación expresa.
+
+- Aprobación: solo última aprobación por evento; sin historial de versiones; no bloquear futuras ediciones. Cambio de salón del mismo lugar por organizador/admin conserva invitados y asignaciones y reinicia posiciones previa confirmación. No inventar disponibilidad.

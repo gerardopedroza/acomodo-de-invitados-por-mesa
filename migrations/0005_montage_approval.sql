@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS montage_approval(event_id TEXT PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,revision INTEGER NOT NULL,snapshot_json TEXT NOT NULL,state_json TEXT NOT NULL,approved_by TEXT NOT NULL,approved_name TEXT NOT NULL,approved_role TEXT NOT NULL,approved_at INTEGER NOT NULL);
