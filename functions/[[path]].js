@@ -1,3 +1,4 @@
+import {samTargets} from './sam-targets.mjs';
 import {approvedMontage,notifyReception} from './sam-approved.mjs';
 import {refreshConfirmed} from './sam-confirmed.mjs';
 import {syncSeating,seatingLogin,seatingSession,scopedRoute,selectRoom} from './sam-seating.mjs';
@@ -39,6 +40,7 @@ export async function onRequest(ctx){
  try{
  if(!db)return fail('Servicio de acceso no disponible.',503);
  if(path==='/api/integration/sam/approved')return approvedMontage(req,env);
+ if(path==='/api/integration/sam/targets')return samTargets(req,env);
  if(path==='/api/integration/sam/sync')return syncSeating(req,env);
  if(path==='/api/integration/sam/login')return seatingLogin(req,env);
  if(path==='/sam-room')return selectRoom(req,env,await auth(),D);
